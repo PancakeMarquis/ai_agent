@@ -1,5 +1,6 @@
 import os
 from config import CHARACTER_LIMIT
+from google.genai import types
 
 def get_file_content(working_directory, file_path):
     try:
@@ -20,3 +21,16 @@ def get_file_content(working_directory, file_path):
             return file_content_string
     except Exception as e:
         return f"Error: getting file content: {e}"
+schema_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description="Lists files in a specified directory relative to the working directory, providing file size and directory status",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="File path of the file where you get the content",
+            ),
+        },
+    ),
+)
